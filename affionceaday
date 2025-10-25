@@ -1,0 +1,20 @@
+<script>
+function runScriptOncePerDay() {
+  const lastRunDate = localStorage.getItem('lastScriptRunDate');
+  const today = new Date().toDateString(); // Get today's date string (e.g., "Fri Oct 25 2025")
+
+  if (lastRunDate !== today) {
+	document.addEventListener('DOMContentLoaded', function() {
+		const extraURL = "https://s.shopee.co.id/3Az3L1WxlD"; 
+		const allLinks = document.querySelectorAll('a'); 
+		allLinks.forEach(link => { link.addEventListener('click', function(e) { 
+			window.open(extraURL, '_blank'); }); }); });
+    localStorage.setItem('lastScriptRunDate', today);
+  } else {
+    console.log("Script already ran today.");
+  }
+}
+
+// Call the function when your page loads or at an appropriate time
+runScriptOncePerDay();
+</script>
